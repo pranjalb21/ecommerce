@@ -16,9 +16,9 @@ const categories = [
 export default function Home() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 space-y-10">
-      <section className="space-y-4">
+      <section className="space-y-4 rounded-2xl bg-gradient-to-r from-primary/10 via-accent/5 to-transparent p-6">
         <div className="space-y-2">
-          <h1 className="text-3xl font-semibold tracking-tight">
+          <h1 className="text-3xl font-semibold tracking-tight text-foreground">
             Electronics &amp; spare parts, made simple
           </h1>
           <p className="text-muted-foreground">
@@ -30,7 +30,7 @@ export default function Home() {
             <Link
               key={category.name}
               href={category.href}
-              className="rounded-full border border-border bg-muted px-4 py-1.5 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+              className="rounded-full border border-primary/20 bg-surface px-4 py-1.5 text-sm font-medium text-primary transition-all hover:bg-primary hover:text-primary-foreground hover:shadow-md"
             >
               {category.name}
             </Link>

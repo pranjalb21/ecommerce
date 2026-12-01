@@ -8,7 +8,7 @@ const optionItems = [
 async function Footer() {
   const year = await getCopyrightYear();
   return (
-    <footer className="border-t border-border bg-background text-foreground shadow-sm p-4 flex justify-between items-center">
+    <footer className="border-t border-border bg-inverse text-white shadow-sm p-4 flex justify-between items-center">
       <p>
         My App<sup>&copy;</sup> {year}
       </p>
