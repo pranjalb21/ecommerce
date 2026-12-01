@@ -98,8 +98,8 @@ function TrendingCards() {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="!left-2 cursor-pointer z-10" />
-        <CarouselNext className="!right-2 cursor-pointer z-10" />
+        <CarouselPrevious className="left-2! cursor-pointer z-10" />
+        <CarouselNext className="right-2! cursor-pointer z-10" />
       </Carousel>
     </section>
   );

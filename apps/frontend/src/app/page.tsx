@@ -1,4 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Home | VOLTCORE",
+};
 import TrendingCards from "./_components/trending-cards";
 import BestSellerSection from "./_components/best-seller-section";
 
