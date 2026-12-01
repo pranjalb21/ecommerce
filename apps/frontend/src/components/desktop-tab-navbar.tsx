@@ -1,6 +1,4 @@
-import { Search } from "lucide-react";
-import { Button } from "./ui/button";
-import { Input } from "./ui/input";
+import { Suspense } from "react";
 import NavbarIcons from "./navbar-icons";
 import Link from "next/link";
 import NavSearch from "./nav-search";
@@ -22,7 +20,9 @@ function DesktopTabNavbar({
         <ul className="flex gap-6">
           {optionItems.map((item) => (
             <li key={item.name}>
-              <NavbarIcons item={item} />
+              <Suspense fallback={null}>
+                <NavbarIcons item={item} />
+              </Suspense>
             </li>
           ))}
         </ul>
