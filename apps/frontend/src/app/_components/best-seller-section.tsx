@@ -61,8 +61,8 @@ const bestSellerProducts = [
 function BestSellerSection() {
   return (
     <section className="mt-2">
-      <h2 className="text-xl px-10 font-semibold">Best Selleing Products</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 px-10 py-5">
+      <h2 className="text-xl font-semibold">Best selling products</h2>
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 py-5">
         {bestSellerProducts.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}

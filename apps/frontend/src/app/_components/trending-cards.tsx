@@ -1,3 +1,5 @@
+"use client";
+
 import ProductCard from "@/components/product-card";
 import {
   Carousel,
@@ -70,12 +72,13 @@ const latestProducts = [
 function TrendingCards() {
   return (
     <section>
-      <div className="flex items-center relative">
-        <h2 className="text-xl px-10 font-semibold">Latest Products</h2>
-        <Link href={"/products?sort=latest"}>
-          <p className="absolute right-0 cursor-pointer text-sm hover:scale-105 hover:text-blue-600 pr-5">
-            View all &rarr;
-          </p>
+      <div className="flex items-center justify-between">
+        <h2 className="text-xl font-semibold">Latest products</h2>
+        <Link
+          href="/products?sort=latest"
+          className="text-sm font-medium text-primary hover:underline"
+        >
+          View all →
         </Link>
       </div>
       <Carousel

@@ -12,6 +12,7 @@ import {
 } from "./ui/sheet";
 import { Button } from "./ui/button";
 import { getCopyrightYear } from "./copyright-year";
+import MobileNavIcon from "./mobile-nav-icon";
 
 async function MobileNavbar({
   optionItems,
@@ -20,15 +21,21 @@ async function MobileNavbar({
 }) {
   const year = await getCopyrightYear();
   return (
-    <div className="flex justify-around w-full items-center">
-      <h1 className="sm:text-xl font-bold">
+    <div className="relative flex w-full items-center gap-2">
+      <h1 className="shrink-0 sm:text-xl font-bold">
         <Link href="/">My App</Link>
       </h1>
-      <NavSearch />
-      <Sheet>
+      <div className="flex flex-1 items-center justify-end gap-2">
+        <NavSearch />
+        <Sheet>
         <SheetTrigger
           render={
-            <Button variant="ghost" size="icon" className="" aria-label="Open menu">
+            <Button
+              variant="ghost"
+              size="icon"
+              className=""
+              aria-label="Open menu"
+            >
               <Menu />
             </Button>
           }
@@ -42,24 +49,15 @@ async function MobileNavbar({
 
           <ul className="flex flex-col justify-between gap-1">
             {optionItems.map((item) => (
-              <li key={item.name}>
-                <Link
-                  href={item.href}
-                  className="hover:bg-muted hover:text-primary flex gap-4 p-2 px-5 items-center"
-                >
-                  <span>{item.component}</span>
-                  <span>{item.name}</span>
-                </Link>
-              </li>
+              <MobileNavIcon item={item} key={item.name} />
             ))}
           </ul>
           <SheetFooter>
-            <p className="italic text-sm">
-              My App &copy; {year}
-            </p>
+            <p className="italic text-sm">My App &copy; {year}</p>
           </SheetFooter>
         </SheetContent>
       </Sheet>
+      </div>
     </div>
   );
 }
