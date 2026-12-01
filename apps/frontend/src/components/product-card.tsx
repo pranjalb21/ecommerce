@@ -18,7 +18,7 @@ function ProductCard({
   };
 }) {
   return (
-    <Card className="group/card overflow-hidden rounded-md p-0 shadow-md transition-shadow duration-300 hover:shadow-lg">
+    <Card className="group/card overflow-hidden rounded-md p-0 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-primary/30">
       <Link href={`/products/${product.slug}`} className="block">
         <div className="relative h-40 w-full sm:h-48">
           <Image
@@ -34,7 +34,14 @@ function ProductCard({
           <h3 className="font-medium">{product.name}</h3>
           <small className="text-muted-foreground">{product.description}</small>
           <StarRating product={product} />
-          <p className="mt-2 font-semibold">${product.price?.toFixed(2)}</p>
+          <div className="mt-2 flex items-center justify-between">
+            <p className="font-semibold text-primary">
+              ${product.price?.toFixed(2)}
+            </p>
+            <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">
+              In stock
+            </span>
+          </div>
         </CardContent>
       </Link>
 
