@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 space-y-10">
-      <section className="space-y-3 rounded-2xl bg-gradient-to-r from-primary/10 via-accent/5 to-transparent p-6">
+      <section className="space-y-3 rounded-2xl bg-linear-to-r from-primary/10 via-accent/5 to-transparent p-6">
         <h1 className="text-3xl font-semibold tracking-tight">About VOLTCORE</h1>
         <p className="max-w-2xl text-muted-foreground">
           We are a trusted supplier of electronic components and spare parts for

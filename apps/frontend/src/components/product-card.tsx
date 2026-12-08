@@ -1,56 +1,74 @@
-import { Card, CardContent } from "./ui/card";
+import type { Product } from "@/lib/product";
 import Image from "next/image";
-import { Button } from "./ui/button";
-import StarRating from "@/app/_components/star-rating";
 import Link from "next/link";
+import StarRating from "@/app/_components/star-rating";
+import { Button } from "./ui/button";
+import { Card, CardContent } from "./ui/card";
 
-function ProductCard({
-  product,
-}: {
-  product: {
-    id: number;
-    name: string;
-    slug: string;
-    description: string;
-    rating: number;
-    href: string;
-    price?: number;
-  };
-}) {
+function ProductCard({ product }: { product: Product }) {
   return (
-    <Card className="group/card overflow-hidden rounded-md p-0 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-primary/30">
-      <Link href={`/products/${product.slug}`} className="block">
-        <div className="relative h-40 w-full sm:h-48">
+    <Card className="group/card h-full gap-0 rounded-lg p-0 shadow-sm transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-primary/30 motion-reduce:transform-none motion-reduce:transition-none">
+      <Link
+        href={product.href}
+        className="flex flex-1 flex-col rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+      >
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-lg border-b bg-white">
           <Image
-            src="/51KuwK+TZVL_.jpg"
+            src={product.images[0] || "/51KuwK+TZVL_.jpg"}
             alt={product.name}
             fill
-            sizes="(max-width: 768px) 50vw, 25vw"
-            className="object-contain p-3"
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
+            className="object-contain p-4 transition-transform duration-200 group-hover/card:scale-[1.03] motion-reduce:transform-none"
           />
         </div>
 
-        <CardContent className="p-4">
-          <h3 className="font-medium">{product.name}</h3>
-          <small className="text-muted-foreground">{product.description}</small>
-          <StarRating product={product} />
-          <div className="mt-2 flex items-center justify-between">
-            <p className="font-semibold text-primary">
-              ${product.price?.toFixed(2)}
+        <CardContent className="flex flex-1 flex-col p-4">
+          <div className="mb-2 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+            <span className="truncate">{product.brand}</span>
+            <span className="shrink-0 font-mono text-[11px]">
+              {product.partNumber}
+            </span>
+          </div>
+
+          <h3 className="line-clamp-2 min-h-10 text-sm leading-5 font-semibold transition-colors group-hover/card:text-primary">
+            {product.name}
+          </h3>
+          <p className="mt-1 line-clamp-2 min-h-10 text-xs leading-5 text-muted-foreground">
+            {product.description}
+          </p>
+
+          <div className="mt-2">
+            <StarRating rating={product.rating} />
+          </div>
+
+          <div className="mt-auto flex items-end justify-between gap-2 pt-4">
+            <p className="text-lg font-semibold tracking-tight text-primary">
+              ${product.price.toFixed(2)}
             </p>
-            <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">
-              In stock
+            <span className="shrink-0 rounded-full bg-green-100 px-2 py-0.5 text-[11px] font-medium text-green-700 dark:bg-green-950 dark:text-green-300">
+              {product.stock}
             </span>
           </div>
         </CardContent>
       </Link>
 
       <CardContent className="p-4 pt-0">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <Button variant="outline" size="sm">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="w-full cursor-pointer px-2"
+          >
             Add to cart
           </Button>
-          <Button size="sm">Buy now</Button>
+          <Button
+            type="button"
+            size="sm"
+            className="w-full cursor-pointer px-2"
+          >
+            Buy now
+          </Button>
         </div>
       </CardContent>
     </Card>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -9,10 +9,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import AddressSection from "../_components/address-section";
-import NotificationSection from "../_components/notification-section";
-import ProfileSection from "../_components/profile-section";
-import SecuritySection from "../_components/security-section";
+import AddressSection from "./address-section";
+import NotificationSection from "./notification-section";
+import ProfileSection from "./profile-section";
+import SecuritySection from "./security-section";
 
 const tabs = [
   { id: "profile", label: "Profile" },
@@ -22,7 +22,7 @@ const tabs = [
   { id: "cards", label: "Saved cards" },
 ];
 
-function ProfilePage() {
+function AccountTab() {
   const [activeTab, setActiveTab] = useState("profile");
 
   return (
@@ -48,11 +48,7 @@ function ProfilePage() {
       </div>
 
       {activeTab === "profile" && <ProfileSection />}
-      {activeTab === "address" && (
-        <Suspense fallback={null}>
-          <AddressSection />
-        </Suspense>
-      )}
+      {activeTab === "address" && <AddressSection />}
       {activeTab === "security" && <SecuritySection />}
       {activeTab === "notifications" && <NotificationSection />}
       {activeTab === "cards" && (
@@ -64,9 +60,7 @@ function ProfilePage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <p className="text-sm text-muted-foreground">
-              No saved cards yet.
-            </p>
+            <p className="text-sm text-muted-foreground">No saved cards yet.</p>
           </CardContent>
         </Card>
       )}
@@ -74,4 +68,4 @@ function ProfilePage() {
   );
 }
 
-export default ProfilePage;
+export default AccountTab;

@@ -1,25 +1,15 @@
 import { Star } from "lucide-react";
 
-function StarRating({
-  product,
-}: {
-  product: {
-    id: number;
-    name: string;
-    description: string;
-    rating: number;
-    href: string;
-  };
-}) {
+function StarRating({ rating }: { rating: number }) {
   return (
     <div
-      className="flex"
+      className="flex mt-1"
       role="img"
-      aria-label={`${product.rating} out of 5 stars`}
+      aria-label={`${rating} out of 5 stars`}
     >
       {Array.from({ length: 5 }, (_, index) => {
         const fillPercent =
-          Math.min(1, Math.max(0, product.rating - index)) * 100;
+          Math.min(1, Math.max(0, rating - index)) * 100;
 
         return (
           <span key={index} className="relative inline-flex">

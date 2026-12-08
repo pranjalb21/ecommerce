@@ -1,11 +1,7 @@
-import type { Metadata } from "next";
+import React from "react";
+import LatestSection from "../_components/latest-section";
+import BestSellerSection from "../_components/best-seller-section";
 import Link from "next/link";
-
-export const metadata: Metadata = {
-  title: "Home | VOLTCORE",
-};
-import TrendingCards from "./_components/trending-cards";
-import BestSellerSection from "./_components/best-seller-section";
 
 const categories = [
   { name: "Microcontrollers", href: "/products?category=microcontrollers" },
@@ -18,10 +14,10 @@ const categories = [
   { name: "Tools", href: "/products?category=tools" },
 ];
 
-export default function Home() {
+function PublicPage() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 space-y-10">
-      <section className="space-y-4 rounded-2xl bg-gradient-to-r from-primary/10 via-accent/5 to-transparent p-6">
+      <section className="space-y-4 rounded-2xl bg-linear-to-r from-primary/10 via-accent/5 to-transparent p-6">
         <div className="space-y-2">
           <h1 className="text-3xl font-semibold tracking-tight text-foreground">
             Electronics &amp; spare parts, made simple
@@ -43,8 +39,10 @@ export default function Home() {
         </div>
       </section>
 
-      <TrendingCards />
+      <LatestSection />
       <BestSellerSection />
     </div>
   );
 }
+
+export default PublicPage;
