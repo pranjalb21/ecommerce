@@ -5,11 +5,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { CartItem } from "@/components/cart-item";
 import { EmptyState } from "@/components/empty-state";
 import { OrderSummary } from "@/components/order-summary";
-import { initialAddresses, type Address } from "../_components/address-section";
+import { initialAddresses, type Address } from "./address-section";
 import AddAddressDialog, {
   type AddressFormData,
-} from "../_components/add-address-dialog";
-import SelectAddressDialog from "../_components/select-address-dialog";
+} from "./add-address-dialog";
+import SelectAddressDialog from "./select-address-dialog";
 
 import { cn } from "@/lib/utils";
 import Link from "next/link";
@@ -57,7 +57,7 @@ const initialCartItems: CartItem[] = [
 
 const SHIPPING = 5.99;
 
-function CartPage() {
+function CartSection() {
   const [items, setItems] = useState<CartItem[]>(initialCartItems);
   const [promoCode, setPromoCode] = useState("");
   const [promoApplied, setPromoApplied] = useState(false);
@@ -218,4 +218,4 @@ function CartPage() {
   );
 }
 
-export default CartPage;
+export default CartSection;

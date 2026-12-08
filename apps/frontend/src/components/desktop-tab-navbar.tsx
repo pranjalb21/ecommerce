@@ -15,7 +15,9 @@ function DesktopTabNavbar({
           <Link href="/">My App</Link>
         </h1>
       </div>
-      <NavSearch />
+      <Suspense fallback={null}>
+        <NavSearch />
+      </Suspense>
       <div>
         <ul className="flex gap-6">
           {optionItems.map((item) => (

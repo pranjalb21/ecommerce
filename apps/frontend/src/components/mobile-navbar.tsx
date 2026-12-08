@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import NavSearch from "./nav-search";
 import { Menu } from "lucide-react";
 import Link from "next/link";
@@ -26,37 +26,39 @@ async function MobileNavbar({
         <Link href="/">My App</Link>
       </h1>
       <div className="flex flex-1 items-center justify-end gap-2">
-        <NavSearch />
+        <Suspense fallback={null}>
+          <NavSearch />
+        </Suspense>
         <Sheet>
-        <SheetTrigger
-          render={
-            <Button
-              variant="ghost"
-              size="icon"
-              className=""
-              aria-label="Open menu"
-            >
-              <Menu />
-            </Button>
-          }
-        />
-        <SheetContent>
-          <SheetHeader>
-            <SheetTitle className="text-lg font-semibold">
-              <Link href="/">My App</Link>
-            </SheetTitle>
-          </SheetHeader>
+          <SheetTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="icon"
+                className=""
+                aria-label="Open menu"
+              >
+                <Menu />
+              </Button>
+            }
+          />
+          <SheetContent>
+            <SheetHeader>
+              <SheetTitle className="text-lg font-semibold">
+                <Link href="/">My App</Link>
+              </SheetTitle>
+            </SheetHeader>
 
-          <ul className="flex flex-col justify-between gap-1">
-            {optionItems.map((item) => (
-              <MobileNavIcon item={item} key={item.name} />
-            ))}
-          </ul>
-          <SheetFooter>
-            <p className="italic text-sm">My App &copy; {year}</p>
-          </SheetFooter>
-        </SheetContent>
-      </Sheet>
+            <ul className="flex flex-col justify-between gap-1">
+              {optionItems.map((item) => (
+                <MobileNavIcon item={item} key={item.name} />
+              ))}
+            </ul>
+            <SheetFooter>
+              <p className="italic text-sm">My App &copy; {year}</p>
+            </SheetFooter>
+          </SheetContent>
+        </Sheet>
       </div>
     </div>
   );

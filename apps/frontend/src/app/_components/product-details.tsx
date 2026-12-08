@@ -1,5 +1,5 @@
 "use client";
-
+import { QuantityStepper } from "@/components/quantity-stepper";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -8,8 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { QuantityStepper } from "@/components/quantity-stepper";
-
+import { Product } from "@/lib/product";
 import {
   CheckCircle2,
   ChevronRight,
@@ -19,42 +18,13 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense, useState } from "react";
-import { useParams } from "next/navigation";
+import { useState } from "react";
 
-const product = {
-  name: "Arduino Uno R3 Microcontroller",
-  partNumber: "A000066",
-  brand: "Arduino",
-  price: 24.99,
-  stock: "In stock",
-  stockCount: 142,
-  leadTime: "Ships in 1-2 business days",
-  description:
-    "The Arduino Uno R3 is a microcontroller board based on the ATmega328P. It has 14 digital input/output pins, 6 analog inputs, a 16 MHz ceramic resonator, a USB connection, a power jack, an ICSP header, and a reset button.",
-  specs: [
-    { label: "Microcontroller", value: "ATmega328P" },
-    { label: "Operating voltage", value: "5V" },
-    { label: "Input voltage", value: "7-12V" },
-    { label: "Digital I/O pins", value: "14 (6 PWM)" },
-    { label: "Analog input pins", value: "6" },
-    { label: "Flash memory", value: "32 KB" },
-    { label: "SRAM", value: "2 KB" },
-    { label: "EEPROM", value: "1 KB" },
-    { label: "Clock speed", value: "16 MHz" },
-  ],
-  tiers: [
-    { qty: "1-9", price: 24.99 },
-    { qty: "10-49", price: 22.49 },
-    { qty: "50-99", price: 19.99 },
-    { qty: "100+", price: 17.49 },
-  ],
-  compatibility: ["Arduino Uno R3", "Arduino Uno R2", "Arduino Uno (SMD)", "Genuino Uno"],
-  images: ["/51KuwK+TZVL_.jpg", "/51KuwK+TZVL_.jpg", "/51KuwK+TZVL_.jpg", "/51KuwK+TZVL_.jpg"],
-};
-
-function ProductDetailsContent() {
-  useParams<{ slug: string }>();
+export default function ProductDetailsContent({
+  product,
+}: {
+  product: Product;
+}) {
   const [quantity, setQuantity] = useState(1);
   const [activeImage, setActiveImage] = useState(0);
 
@@ -169,8 +139,13 @@ function ProductDetailsContent() {
             <table className="w-full text-sm">
               <tbody>
                 {product.specs.map((spec) => (
-                  <tr key={spec.label} className="border-b border-border last:border-0">
-                    <td className="py-2 pr-4 text-muted-foreground">{spec.label}</td>
+                  <tr
+                    key={spec.label}
+                    className="border-b border-border last:border-0"
+                  >
+                    <td className="py-2 pr-4 text-muted-foreground">
+                      {spec.label}
+                    </td>
                     <td className="py-2 font-medium">{spec.value}</td>
                   </tr>
                 ))}
@@ -198,7 +173,10 @@ function ProductDetailsContent() {
               </thead>
               <tbody>
                 {product.tiers.map((tier) => (
-                  <tr key={tier.qty} className="border-b border-border last:border-0">
+                  <tr
+                    key={tier.qty}
+                    className="border-b border-border last:border-0"
+                  >
                     <td className="py-2">{tier.qty}</td>
                     <td className="py-2 text-right font-medium">
                       {formatCurrency(tier.price)}
@@ -214,7 +192,9 @@ function ProductDetailsContent() {
       <Card size="sm" className="mt-8">
         <CardHeader>
           <CardTitle>Compatibility</CardTitle>
-          <CardDescription>Compatible with the following boards.</CardDescription>
+          <CardDescription>
+            Compatible with the following boards.
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <ul className="flex flex-wrap gap-2">
@@ -233,13 +213,3 @@ function ProductDetailsContent() {
     </div>
   );
 }
-
-function ProductDetails() {
-  return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <ProductDetailsContent />
-    </Suspense>
-  );
-}
-
-export default ProductDetails;
